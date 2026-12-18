@@ -56,9 +56,9 @@ tfidf:
   min_df: 5
   max_features: 200000
   sublinear_tf: true
-  lowercase: true
+  lowercase: false          # clean() already lowercases the text
   fit_on: train
-  trials_logged_to: outputs/results/tuning_tfidf.csv   # every ngram/min_df tried
+  trials_logged_to: results/tuning_tfidf.csv   # every ngram/min_df tried
 
 logistic_regression:
   class_weight: balanced

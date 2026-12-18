@@ -1,0 +1,189 @@
+{
+  "model": "tfidf",
+  "five": {
+    "model": "tfidf",
+    "view": "five",
+    "macro_f1": 0.5241,
+    "macro_f1_ci": [
+      0.5176,
+      0.5304
+    ],
+    "per_class_f1": {
+      "1": 0.6572,
+      "2": 0.3162,
+      "3": 0.4039,
+      "4": 0.4083,
+      "5": 0.835
+    },
+    "support": {
+      "1": 3628,
+      "2": 2079,
+      "3": 2975,
+      "4": 5604,
+      "5": 25072
+    },
+    "confusion_matrix": [
+      [
+        2549,
+        675,
+        238,
+        65,
+        101
+      ],
+      [
+        590,
+        725,
+        543,
+        155,
+        66
+      ],
+      [
+        294,
+        541,
+        1373,
+        584,
+        183
+      ],
+      [
+        159,
+        226,
+        907,
+        2680,
+        1632
+      ],
+      [
+        537,
+        339,
+        763,
+        4041,
+        19392
+      ]
+    ],
+    "accuracy": 0.6789,
+    "n_test": 39358,
+    "mcnemar_vs": null,
+    "config": {
+      "vectorizer": "TfidfVectorizer",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 5,
+      "max_features": 200000,
+      "sublinear_tf": true,
+      "lowercase": false,
+      "model": "LogisticRegression",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "seed": 42,
+      "train_seconds": 181.3
+    }
+  },
+  "binary": {
+    "model": "tfidf",
+    "view": "binary",
+    "macro_f1": 0.8957,
+    "macro_f1_ci": [
+      0.8912,
+      0.8997
+    ],
+    "per_class_f1": {
+      "0": 0.8271,
+      "1": 0.9642
+    },
+    "support": {
+      "0": 5707,
+      "1": 30676
+    },
+    "confusion_matrix": [
+      [
+        5161,
+        546
+      ],
+      [
+        1611,
+        29065
+      ]
+    ],
+    "accuracy": 0.9407,
+    "n_test": 36383,
+    "mcnemar_vs": null,
+    "config": {
+      "vectorizer": "TfidfVectorizer",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 5,
+      "max_features": 200000,
+      "sublinear_tf": true,
+      "lowercase": false,
+      "model": "LogisticRegression",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "seed": 42,
+      "train_seconds": 181.3
+    }
+  },
+  "three": {
+    "model": "tfidf",
+    "view": "three",
+    "macro_f1": 0.6896,
+    "macro_f1_ci": [
+      0.6832,
+      0.6962
+    ],
+    "per_class_f1": {
+      "0": 0.7446,
+      "1": 0.3851,
+      "2": 0.9391
+    },
+    "support": {
+      "0": 5707,
+      "1": 2975,
+      "2": 30676
+    },
+    "confusion_matrix": [
+      [
+        4756,
+        517,
+        434
+      ],
+      [
+        990,
+        1074,
+        911
+      ],
+      [
+        1321,
+        1012,
+        28343
+      ]
+    ],
+    "accuracy": 0.8683,
+    "n_test": 39358,
+    "mcnemar_vs": null,
+    "config": {
+      "vectorizer": "TfidfVectorizer",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 5,
+      "max_features": 200000,
+      "sublinear_tf": true,
+      "lowercase": false,
+      "model": "LogisticRegression",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "seed": 42,
+      "train_seconds": 181.3
+    }
+  }
+}
