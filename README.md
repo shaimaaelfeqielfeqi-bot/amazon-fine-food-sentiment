@@ -68,7 +68,7 @@ change is unavoidable it is made for every model and it goes in the report.
 
 | # | Step | Produces | Status |
 |---|------|----------|--------|
-| 1 | Download the data, remove exact duplicates, report the star distribution, build the split | `split.csv` | done |
+| 1 | Load the twelve part files from the Drive folder, remove exact duplicates, report the star distribution, build the split | `split.csv` | done |
 | 2 | Shared cleaning used by every model | `src/preprocess.py` (locked) | done |
 | 3 | Evaluation gate | `src/eval.py` (locked) | done |
 | 4 | TF-IDF + logistic regression, `C` tuned on validation, one pass on test | `results/results_tfidf.json`, `results/tuning_tfidf.csv`, `preds_tfidf.npz` | done |
