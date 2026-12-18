@@ -15,6 +15,23 @@ only. Macro F1 weighs every class the same and drops hard for that model.
 Source: Amazon Fine Food Reviews (Stanford SNAP; the same file is on Kaggle as
 `reviews.csv`). It is not committed; download it into `data/raw/`.
 
+The team copy is in a shared Google Drive folder called `NLP-Project`: twelve
+files, `reviews_part01.csv` to `reviews_part12.csv`, 568,454 rows in total,
+split on whole rows. In Colab:
+
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+
+import glob
+import pandas as pd
+
+folder = '/content/drive/MyDrive/NLP-Project'
+files = sorted(glob.glob(f'{folder}/reviews_part*.csv'))
+df = pd.concat((pd.read_csv(f) for f in files), ignore_index=True)
+assert df.shape[0] == 568454, df.shape
+```
+
 Before anything else the exact duplicate review texts are removed and the star
 distribution is reported as counts. Then one stratified 80/10/10 split with
 seed 42 is written to `data/splits/split.csv`, with the columns `row_id`,
