@@ -1,0 +1,14 @@
+# Python 3.12 or newer (numpy, scipy and scikit-learn here require it).
+# The versions below are the ones that resolve together; pin them so every
+# machine runs the same stack.
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+scipy==1.18.1
+transformers==5.27.1
+torch==2.16.0
+datasets==5.2.0
+matplotlib==3.11.2
+seaborn==0.13.2
+tqdm==4.70.2
+pyyaml==6.0.5

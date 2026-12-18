@@ -1,0 +1,96 @@
+# Settled settings for the NLP project. Every step reads this file. Nothing in
+# here is changed while the team is working; if a value has to change, it
+# changes for every model and it goes in the report.
+
+seed: 42
+
+data:
+  name: amazon_fine_food_reviews
+  raw_dir: data/raw
+  remove_exact_duplicates: true   # on the review text, before the split
+  split:
+    ratios: [0.8, 0.1, 0.1]
+    stratified: true
+    seed: 42
+    file: data/splits/split.csv
+    columns: [row_id, split, label_5, label_3, label_binary]
+
+labels:
+  # label_5 is the star rating itself, 1-5.
+  five_class:
+    values: [1, 2, 3, 4, 5]
+    names: [1_star, 2_star, 3_star, 4_star, 5_star]
+  # label_3: 1-2 negative, 3 neutral, 4-5 positive.
+  three_class:
+    values: [0, 1, 2]
+    names: [negative, neutral, positive]
+    from_stars: {1: 0, 2: 0, 3: 1, 4: 2, 5: 2}
+  # label_binary: 1-2 negative, 4-5 positive, 3-star rows dropped.
+  binary:
+    values: [0, 1]
+    names: [negative, positive]
+    from_stars: {1: 0, 2: 0, 4: 1, 5: 1}
+    dropped_stars: [3]
+
+preprocess:
+  script: src/preprocess.py
+  locked: true
+
+evaluation:
+  script: src/eval.py
+  locked: true
+  test_pass: once            # per model, through the locked script
+  bootstrap_samples: 1000
+  confidence: 0.95
+  seed: 42
+  metrics:
+    - macro_f1               # the decision metric
+    - per_class_f1
+    - weighted_f1
+    - accuracy               # context only
+    - confusion_matrix
+  mcnemar: true              # between two models, from their prediction files
+
+tfidf:
+  ngram_range: [1, 2]
+  min_df: 5
+  max_features: 200000
+  sublinear_tf: true
+  lowercase: true
+  fit_on: train
+  trials_logged_to: outputs/results/tuning_tfidf.csv   # every ngram/min_df tried
+
+logistic_regression:
+  class_weight: balanced
+  solver: lbfgs
+  max_iter: 1000             # set so the fit converges; not tuned
+  tune_on: validation
+  C_grid: []                 # not fixed in the plan: the step 1 owner sets it
+                             # here before tuning and logs every value tried
+
+training:
+  epochs: 1
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.06
+  max_length: 64
+  seed: 42
+  checkpoint_steps: 500
+  timing_check_steps: 200    # projection before training continues
+  models:
+    distilbert:
+      model_name: distilbert-base-uncased
+      batch_size: 32
+      gradient_accumulation_steps: 1
+      platform: colab
+      max_gpu_hours: 1.5
+    deberta:
+      model_name: microsoft/deberta-v3-base
+      batch_size: 8
+      gradient_accumulation_steps: 2
+      platform: kaggle
+      max_gpu_hours: 3.5
+
+budget:
+  gpu_hours_total: 15
+  estimate_gpu_hours: 5-6
+  estimate_wall_clock_hours_parallel: 3-4

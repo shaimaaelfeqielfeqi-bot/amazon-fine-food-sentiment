@@ -1,0 +1,37 @@
+# Raw and generated data. Download the data and rebuild the split from the
+# seed; neither is committed.
+data/raw/*
+!data/raw/.gitkeep
+data/splits/*
+!data/splits/.gitkeep
+
+# Model checkpoints and predictions
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npz
+
+# Generated outputs
+outputs/**
+!outputs/figures/
+!outputs/figures/.gitkeep
+!outputs/results/
+!outputs/results/.gitkeep
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+Thumbs.db
