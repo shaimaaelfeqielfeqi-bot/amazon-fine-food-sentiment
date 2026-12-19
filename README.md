@@ -1,4 +1,3 @@
-```markdown
 # Amazon Fine Food Reviews: sentiment with three models on one split
 
 Three models are trained on the same reviews and the same split and compared on
