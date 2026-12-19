@@ -89,7 +89,7 @@ Four people, 26 hours each.
 | Step | Work | Owner | Hours |
 | --- | --- | --- | --- |
 | 1 | Data and split, `preprocess.py`, the locked `eval.py`, the TF-IDF baseline, its figures and the 60 error examples | Shaimaa | 26 |
-| 2 | DistilBERT fine-tune on Colab, evaluation, error analysis | member 3 / Hana (DistilBERT deliverables committed) | 26 |
+| 2 | DistilBERT fine-tune on Colab, evaluation, error analysis | member 3 / Hana | 26 |
 | 3 | DeBERTa-v3 fine-tune on Kaggle, evaluation, error analysis, then the report assembly and the limitations section | member 4 | 26 |
 | 4 | The three views for every model, the comparison table by code, the methodology section, the deck | Hana | 26 |
 
