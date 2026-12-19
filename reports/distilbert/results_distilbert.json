@@ -1,0 +1,138 @@
+{
+  "model": "distilbert",
+  "five": {
+    "model": "distilbert",
+    "view": "five",
+    "macro_f1": 0.1557,
+    "macro_f1_ci": [
+      0.155,
+      0.1564
+    ],
+    "per_class_f1": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.7783
+    },
+    "support": {
+      "1": 3628,
+      "2": 2079,
+      "3": 2975,
+      "4": 5604,
+      "5": 25072
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        3628
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2079
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2975
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5604
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        25072
+      ]
+    ],
+    "accuracy": 0.637,
+    "n_test": 39358,
+    "mcnemar_vs": null,
+    "config": null
+  },
+  "binary": {
+    "model": "distilbert",
+    "view": "binary",
+    "macro_f1": 0.4574,
+    "macro_f1_ci": [
+      0.4564,
+      0.4586
+    ],
+    "per_class_f1": {
+      "0": 0.0,
+      "1": 0.9149
+    },
+    "support": {
+      "0": 5707,
+      "1": 30676
+    },
+    "confusion_matrix": [
+      [
+        0,
+        5707
+      ],
+      [
+        0,
+        30676
+      ]
+    ],
+    "accuracy": 0.8431,
+    "n_test": 36383,
+    "mcnemar_vs": null,
+    "config": null
+  },
+  "three": {
+    "model": "distilbert",
+    "view": "three",
+    "macro_f1": 0.292,
+    "macro_f1_ci": [
+      0.2912,
+      0.2929
+    ],
+    "per_class_f1": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.876
+    },
+    "support": {
+      "0": 5707,
+      "1": 2975,
+      "2": 30676
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        5707
+      ],
+      [
+        0,
+        0,
+        2975
+      ],
+      [
+        0,
+        0,
+        30676
+      ]
+    ],
+    "accuracy": 0.7794,
+    "n_test": 39358,
+    "mcnemar_vs": null,
+    "config": null
+  }
+}

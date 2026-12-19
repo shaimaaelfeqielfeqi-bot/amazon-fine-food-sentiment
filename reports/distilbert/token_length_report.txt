@@ -1,0 +1,6 @@
+sample_size=20000
+seed=42
+tokenizer=distilbert-base-uncased
+median=79.0
+p90=217.0
+p95=287.0
