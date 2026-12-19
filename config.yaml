@@ -72,9 +72,10 @@ training:
   epochs: 1
   learning_rate: 2.0e-5
   warmup_ratio: 0.06
-  max_length: 192            # median review is 79 tokens and p90 is 217, so 64
-                             # was cutting most reviews to their opening line;
-                             # one value for both transformer runs
+  max_length: 192            # median review is about 70 tokens and p90 about
+                             # 200, and at 64 fewer than half fit, so 64 was
+                             # cutting most reviews to their opening line; one
+                             # value for both transformer runs
   loss: class_weighted       # inverse training class frequency, the same way
                              # the baseline uses class_weight='balanced'
   seed: 42
