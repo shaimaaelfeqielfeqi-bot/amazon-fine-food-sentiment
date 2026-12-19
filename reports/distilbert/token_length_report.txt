@@ -1,6 +1,8 @@
 sample_size=20000
 seed=42
 tokenizer=distilbert-base-uncased
-median=79.0
-p90=217.0
-p95=287.0
+median=73.0
+p90=204.0
+p95=277.0
+max_length=192
+share_cut_at_max_length=0.1124
