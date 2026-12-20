@@ -72,12 +72,7 @@ training:
   epochs: 1
   learning_rate: 2.0e-5
   warmup_ratio: 0.06
-  max_length: 192            # median review is about 70 tokens and p90 about
-                             # 200, and at 64 fewer than half fit, so 64 was
-                             # cutting most reviews to their opening line; one
-                             # value for both transformer runs
-  loss: class_weighted       # inverse training class frequency, the same way
-                             # the baseline uses class_weight='balanced'
+  max_length: 64
   seed: 42
   checkpoint_steps: 500
   timing_check_steps: 200    # projection before training continues
@@ -86,6 +81,11 @@ training:
       model_name: distilbert-base-uncased
       batch_size: 32
       gradient_accumulation_steps: 1
+      max_length: 192        # the median review is about 70 tokens and p90 is
+                             # about 200, and at 64 fewer than half fit, so the
+                             # shared 64 cut most reviews to their opening line
+      loss: class_weighted   # inverse training class frequency, the same way
+                             # the baseline uses class_weight='balanced'
       platform: colab
       max_gpu_hours: 1.5
     deberta:

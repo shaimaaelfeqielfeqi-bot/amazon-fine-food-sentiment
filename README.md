@@ -103,13 +103,13 @@ neither waits for the other. The settings are fixed in `config.yaml` and
 printed by both runs.
 
 Ceilings: 1.5 GPU hours for DistilBERT and 3.5 for DeBERTa-v3, with a timing
-check on the first 200 steps. `max_length` is 192 for both models. Measured on
+check on the first 200 steps. DistilBERT runs at `max_length` 192: measured on
 the training split, the median review is about 70 tokens and p90 is about 200,
-and at 64 tokens fewer than half of the reviews fit, so the first version of
-the config was cutting most reviews down to their opening sentence. If the
-projection goes over the ceiling, `max_length` drops for both models together
-(128, then 64) and after that the data subset drops for both. No model is
-reduced on its own, and any reduction is written in the report.
+and at 64 tokens fewer than half of the reviews fit, so the shared default was
+cutting most reviews down to their opening sentence. If the projection goes over
+the ceiling, `max_length` drops for both models together (128, then 64) and
+after that the data subset drops for both. No model is reduced on its own, and
+any reduction is written in the report.
 
 GPU budget for the project is 15 hours, against an estimate of 5-6 hours and
 3-4 hours of wall clock with the two runs in parallel.
@@ -125,7 +125,7 @@ vocabulary and its idf.
 texts were removed, not the review's `Id`. Every model rebuilds that frame the
 same way and checks that the stars it reads match `label_5` in `split.csv`
 before it trains.
-* Both transformer runs weight the cross-entropy by the inverse training class
+* The DistilBERT run weights the cross-entropy by the inverse training class
 frequency, the same way the baseline uses `class_weight='balanced'`, because
 5 stars is 64% of the rows and the decision metric is macro F1.
 * The training-config line in the comparison table comes out identical for the
