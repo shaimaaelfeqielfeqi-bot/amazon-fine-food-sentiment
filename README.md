@@ -191,6 +191,6 @@ removed for that reason. They remain in the history at `4743676a`.
 DistilBERT number is reported here until it is run, and the notebook prints its
 own results when it is.
 
-Still open: the DistilBERT run on Colab, the DeBERTa-v3 notebook, the
-comparison table, the report and the deck. The project map is in
+Still open: the DistilBERT run on Colab, DeBERTa-v3 fine-tuning by member 4,
+the comparison table, the report and the deck. The project map is in
 `docs/nlp_project_map.pdf`.
