@@ -1,0 +1,7 @@
+Training configuration line
+
+model=microsoft/deberta-v3-base max_length=64 batch_size=8 grad_accum=2 effective_batch=16 lr=2e-05 warmup_pct=6.0 epochs=1 seed=42
+
+Results paragraph
+
+DeBERTa-v3-base reaches a five-class macro F1 of 0.5648 (95% CI 0.5578 to 0.5719) and an accuracy of 0.7686 on 39358 test reviews. On three classes the macro F1 is 0.7324, and on the binary view it is 0.9313 (accuracy 0.9636). The weakest class is 2 stars with an F1 of 0.3502. Of 9109 five-class errors, 3984 (43.7%) are 4 stars read as 5 or the reverse.

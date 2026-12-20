@@ -1,0 +1,168 @@
+{
+  "model": "deberta",
+  "five": {
+    "model": "deberta",
+    "view": "five",
+    "macro_f1": 0.5648,
+    "macro_f1_ci": [
+      0.5578,
+      0.5719
+    ],
+    "per_class_f1": {
+      "1": 0.7139,
+      "2": 0.3502,
+      "3": 0.4606,
+      "4": 0.3993,
+      "5": 0.9
+    },
+    "support": {
+      "1": 3628,
+      "2": 2079,
+      "3": 2975,
+      "4": 5604,
+      "5": 25072
+    },
+    "confusion_matrix": [
+      [
+        2819,
+        372,
+        185,
+        32,
+        220
+      ],
+      [
+        742,
+        601,
+        518,
+        62,
+        156
+      ],
+      [
+        365,
+        334,
+        1346,
+        466,
+        464
+      ],
+      [
+        137,
+        32,
+        594,
+        1764,
+        3077
+      ],
+      [
+        206,
+        14,
+        226,
+        907,
+        23719
+      ]
+    ],
+    "accuracy": 0.7686,
+    "n_test": 39358,
+    "mcnemar_vs": null,
+    "config": {
+      "model": "microsoft/deberta-v3-base",
+      "max_length": 64,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "effective_batch": 16,
+      "lr": 2e-05,
+      "warmup_pct": 6.0,
+      "epochs": 1,
+      "seed": 42
+    }
+  },
+  "binary": {
+    "model": "deberta",
+    "view": "binary",
+    "macro_f1": 0.9313,
+    "macro_f1_ci": [
+      0.9274,
+      0.9347
+    ],
+    "per_class_f1": {
+      "0": 0.8841,
+      "1": 0.9784
+    },
+    "support": {
+      "0": 5707,
+      "1": 30676
+    },
+    "confusion_matrix": [
+      [
+        5049,
+        658
+      ],
+      [
+        666,
+        30010
+      ]
+    ],
+    "accuracy": 0.9636,
+    "n_test": 36383,
+    "mcnemar_vs": null,
+    "config": {
+      "model": "microsoft/deberta-v3-base",
+      "max_length": 64,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "effective_batch": 16,
+      "lr": 2e-05,
+      "warmup_pct": 6.0,
+      "epochs": 1,
+      "seed": 42
+    }
+  },
+  "three": {
+    "model": "deberta",
+    "view": "three",
+    "macro_f1": 0.7324,
+    "macro_f1_ci": [
+      0.7258,
+      0.7391
+    ],
+    "per_class_f1": {
+      "0": 0.801,
+      "1": 0.4382,
+      "2": 0.9581
+    },
+    "support": {
+      "0": 5707,
+      "1": 2975,
+      "2": 30676
+    },
+    "confusion_matrix": [
+      [
+        4708,
+        466,
+        533
+      ],
+      [
+        842,
+        1119,
+        1014
+      ],
+      [
+        498,
+        547,
+        29631
+      ]
+    ],
+    "accuracy": 0.9009,
+    "n_test": 39358,
+    "mcnemar_vs": null,
+    "config": {
+      "model": "microsoft/deberta-v3-base",
+      "max_length": 64,
+      "batch_size": 8,
+      "grad_accum": 2,
+      "effective_batch": 16,
+      "lr": 2e-05,
+      "warmup_pct": 6.0,
+      "epochs": 1,
+      "seed": 42
+    }
+  }
+}

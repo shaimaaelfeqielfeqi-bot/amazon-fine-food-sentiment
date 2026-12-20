@@ -1,0 +1,6 @@
+sample_size=20000
+seed=42
+tokenizer=microsoft/deberta-v3-base
+median=70.0
+p90=196.0
+p95=264.0
