@@ -103,13 +103,11 @@ neither waits for the other. The settings are fixed in `config.yaml` and
 printed by both runs.
 
 Ceilings: 1.5 GPU hours for DistilBERT and 3.5 for DeBERTa-v3, with a timing
-check on the first 200 steps. DistilBERT runs at `max_length` 192: measured on
-the training split, the median review is about 70 tokens and p90 is about 200,
-and at 64 tokens fewer than half of the reviews fit, so the shared default was
-cutting most reviews down to their opening sentence. If the projection goes over
-the ceiling, `max_length` drops for both models together (128, then 64) and
-after that the data subset drops for both. No model is reduced on its own, and
-any reduction is written in the report.
+check on the first 200 steps. Both transformer runs use `max_length` 128, so
+the comparison is like-for-like. If the projection goes over the ceiling,
+`max_length` drops for both models together (64) and after that the data subset
+drops for both. No model is reduced on its own, and any reduction is written in
+the report.
 
 GPU budget for the project is 15 hours, against an estimate of 5-6 hours and
 3-4 hours of wall clock with the two runs in parallel.
