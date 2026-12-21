@@ -72,7 +72,7 @@ training:
   epochs: 1
   learning_rate: 2.0e-5
   warmup_ratio: 0.06
-  max_length: 64
+  max_length: 128
   seed: 42
   checkpoint_steps: 500
   timing_check_steps: 200    # projection before training continues
@@ -81,9 +81,7 @@ training:
       model_name: distilbert-base-uncased
       batch_size: 32
       gradient_accumulation_steps: 1
-      max_length: 192        # the median review is about 70 tokens and p90 is
-                             # about 200, and at 64 fewer than half fit, so the
-                             # shared 64 cut most reviews to their opening line
+      max_length: 128        # kept equal to the shared training length for comparison
       loss: class_weighted   # inverse training class frequency, the same way
                              # the baseline uses class_weight='balanced'
       platform: colab
@@ -99,4 +97,3 @@ budget:
   gpu_hours_total: 15
   estimate_gpu_hours: 5-6
   estimate_wall_clock_hours_parallel: 3-4
-
