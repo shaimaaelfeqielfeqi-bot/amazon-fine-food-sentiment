@@ -1,0 +1,138 @@
+{
+  "model": "distilbert",
+  "five": {
+    "model": "distilbert",
+    "view": "five",
+    "macro_f1": 0.5635,
+    "macro_f1_ci": [
+      0.557,
+      0.5702
+    ],
+    "per_class_f1": {
+      "1": 0.6749,
+      "2": 0.4134,
+      "3": 0.4595,
+      "4": 0.4283,
+      "5": 0.8414
+    },
+    "support": {
+      "1": 3628,
+      "2": 2079,
+      "3": 2975,
+      "4": 5604,
+      "5": 25072
+    },
+    "confusion_matrix": [
+      [
+        2473,
+        856,
+        187,
+        50,
+        62
+      ],
+      [
+        483,
+        1007,
+        474,
+        82,
+        33
+      ],
+      [
+        217,
+        603,
+        1556,
+        477,
+        122
+      ],
+      [
+        110,
+        135,
+        952,
+        2881,
+        1526
+      ],
+      [
+        417,
+        192,
+        629,
+        4360,
+        19474
+      ]
+    ],
+    "accuracy": 0.6959,
+    "n_test": 39358,
+    "mcnemar_vs": null,
+    "config": "model=distilbert-base-uncased max_length=128 batch_size=32 grad_accum=1 effective_batch=32 lr=2e-05 warmup_pct=6.0 epochs=1 seed=42 weighted_ce=True"
+  },
+  "binary": {
+    "model": "distilbert",
+    "view": "binary",
+    "macro_f1": 0.9107,
+    "macro_f1_ci": [
+      0.9065,
+      0.9145
+    ],
+    "per_class_f1": {
+      "0": 0.8521,
+      "1": 0.9694
+    },
+    "support": {
+      "0": 5707,
+      "1": 30676
+    },
+    "confusion_matrix": [
+      [
+        5316,
+        391
+      ],
+      [
+        1455,
+        29221
+      ]
+    ],
+    "accuracy": 0.9493,
+    "n_test": 36383,
+    "mcnemar_vs": null,
+    "config": "model=distilbert-base-uncased max_length=128 batch_size=32 grad_accum=1 effective_batch=32 lr=2e-05 warmup_pct=6.0 epochs=1 seed=42 weighted_ce=True"
+  },
+  "three": {
+    "model": "distilbert",
+    "view": "three",
+    "macro_f1": 0.7306,
+    "macro_f1_ci": [
+      0.7243,
+      0.7374
+    ],
+    "per_class_f1": {
+      "0": 0.7816,
+      "1": 0.4619,
+      "2": 0.9483
+    },
+    "support": {
+      "0": 5707,
+      "1": 2975,
+      "2": 30676
+    },
+    "confusion_matrix": [
+      [
+        4966,
+        473,
+        268
+      ],
+      [
+        945,
+        1360,
+        670
+      ],
+      [
+        1090,
+        1081,
+        28505
+      ]
+    ],
+    "accuracy": 0.885,
+    "n_test": 39358,
+    "mcnemar_vs": null,
+    "config": "model=distilbert-base-uncased max_length=128 batch_size=32 grad_accum=1 effective_batch=32 lr=2e-05 warmup_pct=6.0 epochs=1 seed=42 weighted_ce=True"
+  }
+}
