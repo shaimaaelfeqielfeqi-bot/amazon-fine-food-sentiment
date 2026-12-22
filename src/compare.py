@@ -88,7 +88,7 @@ def main() -> None:
     if deberta_length != repo_length:
         deberta_recipe = (
             f"stored run max_length={deberta_length}; plain cross-entropy; "
-            f"repo notebook/config max_length={repo_length}; Haneen's {repo_length}-token rerun in progress"
+            f"repo notebook/config max_length={repo_length}"
         )
     else:
         deberta_recipe = f"stored run max_length={deberta_length}; plain cross-entropy"
