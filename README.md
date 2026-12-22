@@ -77,8 +77,8 @@ change is unavoidable it is made for every model and it goes in the report.
 | 4 | TF-IDF + logistic regression, `C` tuned on validation, one pass on test | `results/results_tfidf.json`, `results/tuning_tfidf.csv`, `preds_tfidf.npz` | done |
 | 5 | Baseline figures, confusion matrices for the three views, 60 error examples under a fixed taxonomy | `error_taxonomy.md`, `errors_60.csv`, figures | done |
 | 6 | DistilBERT fine-tune and evaluation, error analysis | `notebooks/02_distilbert.ipynb`, `reports/distilbert/results_distilbert.json`, `reports/distilbert/errors_distilbert.csv`, `reports/distilbert/token_length_report.txt` | saved 128-token run; weighted loss |
-| 7 | DeBERTa-v3 fine-tune and evaluation, error analysis | `notebooks/03_deberta.ipynb`, `reports/debetra/results_deberta.json`, `reports/debetra/errors_deberta.csv`, `reports/debetra/token_length_report.txt` | saved scores from Haneen's 64-token run; repo notebook is configured for 128 and Haneen is rerunning it |
-| 8 | Summary table from the stored result JSONs | `src/compare.py`, README table below | ready; refresh when Haneen's 128-token result JSON is saved |
+| 7 | DeBERTa-v3 fine-tune and evaluation, error analysis | `notebooks/03_deberta.ipynb`, `reports/debetra/results_deberta.json`, `reports/debetra/errors_deberta.csv`, `reports/debetra/token_length_report.txt` | saved 128-token run from Haneen; plain cross-entropy |
+| 8 | Summary table from the stored result JSONs | `src/compare.py`, README table below | current; generated from the three stored result JSONs |
 | 9 | Report and slides | report (12-16 pages), deck (10-12 slides) | not started |
 
 Every result file has the same fields, because every one of them comes out of
@@ -104,14 +104,7 @@ two separate GPU accounts (Colab for DistilBERT, Kaggle for DeBERTa-v3), so
 neither waits for the other. The settings are fixed in `config.yaml` and
 printed by both runs.
 
-Ceilings: 1.5 GPU hours for DistilBERT and 3.5 for DeBERTa-v3, with a timing
-check on the first 200 steps. The saved DistilBERT run used `max_length` 128
-with weighted cross-entropy. Haneen's saved DeBERTa scores came from a 64-token
-run with plain cross-entropy. The DeBERTa notebook and shared config in this
-repo are now set to 128; Haneen is running that version, and the DeBERTa row
-below still shows the saved 64-token results until the new result JSON lands.
-These are recorded runs with different recipes, not a like-for-like
-architecture test.
+Ceilings: 1.5 GPU hours for DistilBERT and 3.5 for DeBERTa-v3, with a timing check on the first 200 steps. The saved DistilBERT run used `max_length` 128 with weighted cross-entropy. Haneen's saved DeBERTa run used `max_length` 128 with plain cross-entropy. Both transformer runs use the same token length, but their loss functions differ. The table records these runs and makes no claim that one architecture is better.
 
 GPU budget for the project is 15 hours, against an estimate of 5-6 hours and
 3-4 hours of wall clock with the two runs in parallel.
@@ -129,9 +122,8 @@ same way and checks that the stars it reads match `label_5` in `split.csv`
 before it trains.
 * The DistilBERT run weights cross-entropy by inverse training class
 frequency. TF-IDF logistic regression uses `class_weight='balanced'`.
-* The saved DeBERTa run used plain cross-entropy. Its stored results are from
-64 tokens; the current repo notebook and config are set to 128 for Haneen's
-rerun.
+* Haneen's stored DeBERTa run used plain cross-entropy at 128 tokens, matching
+the current repo notebook and config.
 * The comparison table shows each saved run's recipe. It records different
 settings and makes no claim that one architecture is better.
 
@@ -145,15 +137,11 @@ need a GPU, training data, checkpoints, or prediction arrays.
 | --- | --- | ---: | ---: | ---: |
 | TF-IDF + Logistic Regression | max_length=N/A; class_weight=balanced | 0.5241 (0.5176-0.5304) | 0.6896 (0.6832-0.6962) | 0.8957 (0.8912-0.8997) |
 | DistilBERT | max_length=128; weighted cross-entropy | 0.5635 (0.557-0.5702) | 0.7306 (0.7243-0.7374) | 0.9107 (0.9065-0.9145) |
-| DeBERTa-v3-base | stored run max_length=64; plain cross-entropy; repo notebook/config max_length=128; Haneen's 128-token rerun in progress | 0.5648 (0.5578-0.5719) | 0.7324 (0.7258-0.7391) | 0.9313 (0.9274-0.9347) |
+| DeBERTa-v3-base | stored run max_length=128; plain cross-entropy | 0.6049 (0.5975-0.612) | 0.7673 (0.7609-0.7742) | 0.9527 (0.9496-0.9558) |
 
-**Note:** The DeBERTa numbers above come from Haneen's 64-token run; the notebook in this repo is configured for 128, and Haneen is rerunning it now.
+**Note:** Both transformer runs use max_length 128; DeBERTa's stored results are from Haneen's run.
 
-These are the stored scores on the shared test split. DistilBERT and DeBERTa
-used different token lengths and different losses. This table records the
-runs; it is not a controlled architecture comparison and does not say that one
-architecture is better. Haneen's new 128-token DeBERTa run is in progress; the
-DeBERTa row should be refreshed when its result JSON is updated.
+These are the stored scores on the shared test split. DistilBERT and DeBERTa use the same token length but different loss functions. This table records the runs; it is not a controlled architecture comparison and does not say that one architecture is better.
 
 ## Repo layout
 
@@ -213,9 +201,8 @@ every prediction 5 stars) came from that pairing, not from the model. Those
 files remain in history at `4743676a`; the current corrected results are in
 `reports/distilbert/`.
 * The corrected DistilBERT result file records the 128-token weighted-loss
-run. Haneen's stored DeBERTa result file records her earlier 64-token plain-
-loss run. The repo DeBERTa notebook/config are set to 128 for Haneen's new run;
-refresh the DeBERTa row when its new result JSON is saved.
+run. Haneen's DeBERTa result file records her completed 128-token plain-loss
+run. The repo DeBERTa notebook and config are also set to 128.
 * Run `python src/compare.py` from a clean clone to print the saved-score table.
 
 Still open: the report and deck. The project map is in
