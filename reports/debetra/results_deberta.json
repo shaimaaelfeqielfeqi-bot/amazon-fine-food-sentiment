@@ -3,17 +3,17 @@
   "five": {
     "model": "deberta",
     "view": "five",
-    "macro_f1": 0.5648,
+    "macro_f1": 0.6049,
     "macro_f1_ci": [
-      0.5578,
-      0.5719
+      0.5975,
+      0.612
     ],
     "per_class_f1": {
-      "1": 0.7139,
-      "2": 0.3502,
-      "3": 0.4606,
-      "4": 0.3993,
-      "5": 0.9
+      "1": 0.7533,
+      "2": 0.3902,
+      "3": 0.5134,
+      "4": 0.4549,
+      "5": 0.9126
     },
     "support": {
       "1": 3628,
@@ -24,47 +24,47 @@
     },
     "confusion_matrix": [
       [
-        2819,
-        372,
-        185,
-        32,
-        220
+        2946,
+        385,
+        158,
+        19,
+        120
       ],
       [
-        742,
-        601,
-        518,
-        62,
-        156
+        733,
+        693,
+        515,
+        46,
+        92
       ],
       [
-        365,
-        334,
-        1346,
-        466,
-        464
+        290,
+        362,
+        1518,
+        501,
+        304
       ],
       [
-        137,
-        32,
-        594,
-        1764,
-        3077
+        85,
+        29,
+        591,
+        2093,
+        2806
       ],
       [
-        206,
-        14,
-        226,
-        907,
-        23719
+        140,
+        4,
+        156,
+        940,
+        23832
       ]
     ],
-    "accuracy": 0.7686,
+    "accuracy": 0.7897,
     "n_test": 39358,
     "mcnemar_vs": null,
     "config": {
       "model": "microsoft/deberta-v3-base",
-      "max_length": 64,
+      "max_length": 128,
       "batch_size": 8,
       "grad_accum": 2,
       "effective_batch": 16,
@@ -77,14 +77,14 @@
   "binary": {
     "model": "deberta",
     "view": "binary",
-    "macro_f1": 0.9313,
+    "macro_f1": 0.9527,
     "macro_f1_ci": [
-      0.9274,
-      0.9347
+      0.9496,
+      0.9558
     ],
     "per_class_f1": {
-      "0": 0.8841,
-      "1": 0.9784
+      "0": 0.9203,
+      "1": 0.9851
     },
     "support": {
       "0": 5707,
@@ -92,20 +92,20 @@
     },
     "confusion_matrix": [
       [
-        5049,
-        658
+        5268,
+        439
       ],
       [
-        666,
-        30010
+        474,
+        30202
       ]
     ],
-    "accuracy": 0.9636,
+    "accuracy": 0.9749,
     "n_test": 36383,
     "mcnemar_vs": null,
     "config": {
       "model": "microsoft/deberta-v3-base",
-      "max_length": 64,
+      "max_length": 128,
       "batch_size": 8,
       "grad_accum": 2,
       "effective_batch": 16,
@@ -118,15 +118,15 @@
   "three": {
     "model": "deberta",
     "view": "three",
-    "macro_f1": 0.7324,
+    "macro_f1": 0.7673,
     "macro_f1_ci": [
-      0.7258,
-      0.7391
+      0.7609,
+      0.7742
     ],
     "per_class_f1": {
-      "0": 0.801,
-      "1": 0.4382,
-      "2": 0.9581
+      "0": 0.8381,
+      "1": 0.4979,
+      "2": 0.966
     },
     "support": {
       "0": 5707,
@@ -135,27 +135,27 @@
     },
     "confusion_matrix": [
       [
-        4708,
-        466,
-        533
+        4897,
+        487,
+        323
       ],
       [
-        842,
-        1119,
-        1014
+        763,
+        1340,
+        872
       ],
       [
-        498,
-        547,
-        29631
+        319,
+        581,
+        29776
       ]
     ],
-    "accuracy": 0.9009,
+    "accuracy": 0.915,
     "n_test": 39358,
     "mcnemar_vs": null,
     "config": {
       "model": "microsoft/deberta-v3-base",
-      "max_length": 64,
+      "max_length": 128,
       "batch_size": 8,
       "grad_accum": 2,
       "effective_batch": 16,

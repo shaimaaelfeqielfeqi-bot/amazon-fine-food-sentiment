@@ -4,3 +4,4 @@ tokenizer=microsoft/deberta-v3-base
 median=70.0
 p90=196.0
 p95=264.0
+share of reviews longer than max_length=128: 0.223
